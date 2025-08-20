@@ -6,6 +6,9 @@ from sklearn.svm import SVC
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.model_selection import train_test_split
 from sklearn.metrics import accuracy_score
+from sklearn.decomposition import PCA
+import plotly.express as px
+
 
 st.title("Streamlit example")
 st.write("""
@@ -73,3 +76,18 @@ y_pred = clf.predict(X_test)
 acc = accuracy_score(y_test, y_pred)
 st.write(f"Classifier: {classifier_name}")
 st.write(f"Accuracy: {acc}")
+
+pca = PCA(2)
+X_projected = pca.fit_transform(X)
+fig = px.scatter(
+    x=X_projected[:, 0],
+    y=X_projected[:, 1],
+    color=y.astype(str),
+    labels={
+        "x":"PC 1",
+        "y":"PC 2",
+        "color":"Klasse"
+    },
+    title=f"PCA-Projektion (2D) - {dataset_name}"
+)
+st.plotly_chart(fig, use_container_width=True)
